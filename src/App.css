@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+
+.cyber-grid-bg {
+    /* Color de fondo base (muy oscuro) */
+    background-color: #0d1117;
+
+    /* Patrón de cuadrícula usando un SVG codificado */
+    background-image:
+        linear-gradient(#1b1f24 1px, transparent 1px),
+        linear-gradient(90deg, #1b1f24 1px, transparent 1px);
+
+    /* Tamaño de cada celda de la cuadrícula (ajusta para más densa o dispersa) */
+    background-size: 30px 30px;
+
+    /* Asegura que la cuadrícula comience desde la esquina superior izquierda */
+    background-position: center center;
+}
+
+/* Opcional: añade un ligero resplandor detrás de todo el componente */
+.cyber-grid-bg::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at center, rgba(108, 92, 231, 0.05) 0%, rgba(13, 17, 23, 0) 70%);
+    pointer-events: none;
+    /* No interfiere con los clics */
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+.animate-terminal-cursor {
+    animation: blink 1s step-start infinite;
+}
