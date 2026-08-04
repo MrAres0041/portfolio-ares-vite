@@ -7,8 +7,12 @@ import Home from './components/sections/home'
 import { ProjectShower } from './components/sections/projectShower'
 import { SectionDivider } from './components/Separator'
 import TerminalText from './components/TerminalText'
-function App() {
+import { useLanguage } from './contexts/LanguageContext'
+import glosario from "./data/Glossarias.json"
 
+
+function App() {
+  const { language } = useLanguage();
 
   return (
 
@@ -16,29 +20,29 @@ function App() {
       <TerminalNavbar />
       <section className='flex flex-col p-5 gap-8'>
         <div className='flex flex-col gap-2 items-center py-6'>
-          <TerminalText size="36">Welcome to my Portfolio!</TerminalText>
+          <TerminalText size="36">{language === "es" ? glosario.eng.title0 : glosario.esp.title0}!</TerminalText>
           <p className='text-xl text-gray-500'>Josué Daniel Tecce</p>
         </div>
 
-        <div className='flex flex-col justify-between w-full min-h-[750px]'>
+        <section id='home' className='flex flex-col justify-between w-full min-h-[750px]'>
           <Home />
           <SectionDivider />
-        </div>
+        </section>
 
-        <div className='flex flex-col justify-between w-full min-h-[750px]'>
+        <section id='about' className='flex flex-col justify-between w-full min-h-[750px]'>
           <AboutMe />
           <SectionDivider />
-        </div>
+        </section>
 
-        <div className='flex flex-col justify-between w-full min-h-[750px]'>
+        <section id='projects' className='flex flex-col justify-between w-full min-h-[750px]'>
           <ProjectShower />
           <SectionDivider />
-        </div>
+        </section>
 
-        <div className='flex flex-col justify-between w-full min-h-[750px]'>
+        <section id='contact' className='flex flex-col justify-between w-full min-h-[750px]'>
           <ContactForm />
           <SectionDivider />
-        </div>
+        </section>
 
       </section>
       <Footer />

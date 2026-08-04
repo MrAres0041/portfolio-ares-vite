@@ -2,18 +2,32 @@ import { useState } from 'react';
 import TerminalButton from './TerminalButton';
 import { MdLanguage } from 'react-icons/md';
 import { useLanguage } from '../contexts/LanguageContext';
+import glosario from "../data/Glossarias.json"
+
 
 const TerminalNavbar = () => {
-    const [activePath, setActivePath] = useState('~/home');
+    const [activePath, setActivePath] = useState(glosario.paths[0]);
     const { language, toggleLanguage } = useLanguage();
 
+    // Mapeo simple entre las rutas y los IDs del HTML
+    const pathToIdMap: Record<string, string> = {
+        "~/home": "home",
+        "~/projects": "projects",
+        "~/contact": "contact",
+        "~/about": "about",
+    };
 
-    const navLinks = [
-        { label: '~/home', path: '~/home' },
-        { label: '~/projects', path: '~/projects' },
-        { label: '~/contact', path: '~/contact' },
-        { label: '~/about', path: '~/about' },
-    ];
+    const handleNavigation = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+        e.preventDefault(); // Evita que la URL cambie a '#' y recargue el scroll instantáneo
+        setActivePath(path);
+
+        const targetId = pathToIdMap[path];
+        if (targetId) {
+            const element = document.getElementById(targetId);
+            element?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    };
+
 
     return (
         <div className="bg-[#0e1117] text-[#a5d6ff] font-mono border-b border-[#30363d] shadow-sm">
@@ -32,23 +46,73 @@ const TerminalNavbar = () => {
 
                 {/* Centro: Enlaces de navegación */}
                 <nav className="absolute left-1/2 -translate-x-1/2 flex items-center gap-7">
-                    {navLinks.map((link) => (
-                        <a
-                            key={link.path}
-                            href="#"
-                            onClick={() => setActivePath(link.path)}
-                            className={`text-[15px] transition-colors duration-200 relative group flex items-center ${activePath === link.path
-                                ? 'text-[#3fb950]'
-                                : 'text-[#a5d6ff] hover:text-[#58a6ff]'
-                                }`}
-                        >
-                            <span>{link.label}</span>
-                            {/* Línea inferior para el enlace activo */}
-                            {activePath === link.path && (
-                                <div className="absolute left-0 bottom-[-5px] w-full h-[2.5px] bg-[#3fb950]" />
-                            )}
-                        </a>
-                    ))}
+
+                    {/*Home*/}
+                    <a
+                        onClick={(e) => handleNavigation(e, glosario.paths[0])}
+                        href="#home"
+                        className={`text-[15px] transition-colors duration-200 relative group flex items-center ${activePath === glosario.paths[0]
+                            ? 'text-[#3fb950]'
+                            : 'text-[#a5d6ff] hover:text-[#58a6ff]'
+                            }`}
+                    >
+                        <span>{language === "es" ? glosario.eng.nav[0] : glosario.esp.nav[0]}</span>
+                        {/* Línea inferior para el enlace activo */}
+                        {activePath === glosario.paths[0] && (
+                            <div className="absolute left-0 bottom-[-5px] w-full h-[2.5px] bg-[#3fb950]" />
+                        )}
+                    </a>
+
+                    {/*About*/}
+                    <a
+                        onClick={(e) => handleNavigation(e, glosario.paths[3])}
+                        href="#about"
+                        className={`text-[15px] transition-colors duration-200 relative group flex items-center ${activePath === glosario.paths[3]
+                            ? 'text-[#3fb950]'
+                            : 'text-[#a5d6ff] hover:text-[#58a6ff]'
+                            }`}
+                    >
+                        <span>{language === "es" ? glosario.eng.nav[3] : glosario.esp.nav[3]}</span>
+                        {/* Línea inferior para el enlace activo */}
+                        {activePath === glosario.paths[3] && (
+                            <div className="absolute left-0 bottom-[-5px] w-full h-[2.5px] bg-[#3fb950]" />
+                        )}
+                    </a>
+
+                    {/*Projects*/}
+                    <a
+                        onClick={(e) => handleNavigation(e, glosario.paths[1])}
+                        href="#projects"
+                        className={`text-[15px] transition-colors duration-200 relative group flex items-center ${activePath === glosario.paths[1]
+                            ? 'text-[#3fb950]'
+                            : 'text-[#a5d6ff] hover:text-[#58a6ff]'
+                            }`}
+                    >
+                        <span>{language === "es" ? glosario.eng.nav[1] : glosario.esp.nav[1]}</span>
+                        {/* Línea inferior para el enlace activo */}
+                        {activePath === glosario.paths[1] && (
+                            <div className="absolute left-0 bottom-[-5px] w-full h-[2.5px] bg-[#3fb950]" />
+                        )}
+                    </a>
+
+                    {/*Contact*/}
+                    <a
+                        onClick={(e) => handleNavigation(e, glosario.paths[2])}
+                        href="#contact"
+                        className={`text-[15px] transition-colors duration-200 relative group flex items-center ${activePath === glosario.paths[2]
+                            ? 'text-[#3fb950]'
+                            : 'text-[#a5d6ff] hover:text-[#58a6ff]'
+                            }`}
+                    >
+                        <span>{language === "es" ? glosario.eng.nav[2] : glosario.esp.nav[2]}</span>
+                        {/* Línea inferior para el enlace activo */}
+                        {activePath === glosario.paths[2] && (
+                            <div className="absolute left-0 bottom-[-5px] w-full h-[2.5px] bg-[#3fb950]" />
+                        )}
+                    </a>
+
+
+
                 </nav>
 
                 {/* Lado derecho: Iconos de utilidad */}

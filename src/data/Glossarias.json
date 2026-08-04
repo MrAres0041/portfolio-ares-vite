@@ -1,14 +1,78 @@
 {
+    "paths": [
+        "~/home",
+        "~/projects",
+        "~/contact",
+        "~/about"
+    ],
     "eng": {
+        "nav": [
+            "~/Home",
+            "~/Projects",
+            "~/Contact",
+            "~/About_me"
+        ],
+        "title0": "Welcome to my Portfolio!",
+        "title1": "A summary about me:",
+        "title2": "Feel free to contact with the developer:",
+        "title3": "My work so far",
+        "debug": [
+            "Initializing React environment...",
+            "Mounting Node.js runtime...",
+            "TailwindCSS JIT engine warmed up."
+        ],
+        "query": [
+            "/* inicializar credenciales de usuario */",
+            "\"Enter your identity\"",
+            "\"your@endpoint.com\"",
+            "\"Write your query or message here...\""
+        ],
         "footer": "Designed and programmed by Josué Daniel Tecce",
         "aboutMe": "My goal is to grow as a Frontend Developer, specializing in React and modern web technologies. I aim to work on real-world applications where I can contribute to building efficient, scalable, and user-focused solutions, while continuously improving my technical skills.",
         "profile": "I focus on clarity, functionality, and continuous improvement, always looking for better ways to solve problems and optimize development processes. I approach challenges in a logical and structured way, and I work well in environments and teams that prioritize direct and practical problem-solving.",
-        "dev": "Frontend Developer focused on building clean, functional, and user-friendly interfaces."
+        "dev": "Frontend Developer focused on building clean, functional, and user-friendly interfaces.",
+        "filters": [
+            "NAME",
+            "LINKS",
+            "OWNER",
+            "SIZE",
+            "MODIFIED",
+            "STATE"
+        ]
     },
     "esp": {
+        "nav": [
+            "~/Inicio",
+            "~/Proyectos",
+            "~/Contacto",
+            "~/Sobre_mi"
+        ],
+        "title0": "Bienvenido a mi Portafolio!",
+        "title1": "Un resumen sobre mí",
+        "title2": "Siéntase libre de contactar con el desarrollador:",
+        "title3": "Mi trabajo hasta ahora",
+        "debug": [
+            "Inicializando entorno React...",
+            "Montando runtime de Node.js...",
+            "Motor TailwindCSS JIT listo."
+        ],
+        "query": [
+            "/* initialize user credentials */",
+            "\"Ingresá tu identidad\"",
+            "\"tu@endpoint.com\"",
+            "\"Escribí tu consulta o mensaje...\""
+        ],
         "footer": "Diseñado y programado por Josué Daniel Tecce",
-        "aboutMe": "Mi objetivo es seguir creciendo como Desarrollador Frontend, especializándome en React y tecnologías web modernas. Busco participar en aplicaciones reales donde pueda contribuir al desarrollo de soluciones eficientes, escalables y centradas en el usuario , mientras continúo perfeccionando mis habilidades técnicas.",
+        "aboutMe": "Mi objetivo es seguir creciendo como Desarrollador Frontend, especializándome en React y tecnologías web modernas. Busco participar en aplicaciones reales donde pueda contribuir al desarrollo de soluciones eficientes, escalables y centradas en el usuario, mientras continúo perfeccionando mis habilidades técnicas.",
         "profile": "Me enfoco en la claridad, la funcionalidad y la mejora continua, buscando siempre nuevas formas de resolver problemas y optimizar procesos de desarrollo. Afronto los desafíos de manera lógica y estructurada, y me desenvuelvo bien en entornos y equipos que priorizan la resolución práctica y directa de problemas.",
-        "dev": "Desarrollador Frontend enfocado en crear interfaces limpias, funcionales y fáciles de usar."
+        "dev": "Desarrollador Frontend enfocado en crear interfaces limpias, funcionales y fáciles de usar.",
+        "filters": [
+            "NOMBRE",
+            "LINKS",
+            "AUTOR",
+            "TAMAÑO",
+            "MODIFICADO",
+            "ESTADO"
+        ]
     }
 }
