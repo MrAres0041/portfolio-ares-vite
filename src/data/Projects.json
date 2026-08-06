@@ -31,6 +31,22 @@
             ],
             "img": "notimg.png",
             "modified": "5165"
+        },
+        {
+            "id": "1",
+            "name": "segundonombre",
+            "owner": "owner",
+            "links": [
+                "www.google.com"
+            ],
+            "size": 0.0,
+            "desc": "segunda EspDESC",
+            "tech": [
+                "React",
+                "Tailwind"
+            ],
+            "img": "notimg.png",
+            "modified": "5165"
         }
     ],
     "eng": [

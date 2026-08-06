@@ -1,23 +1,19 @@
-import { useEffect, useState } from 'react';
 import { LuFileText } from 'react-icons/lu';
 import TerminalContainer from '../TerminalContainer';
 import TerminalSimpleContainer from '../TerminalSimpleContainer';
-import projects from "../../data/Projects.json"
 import TerminalText from '../TerminalText';
 import { useLanguage } from '../../contexts/LanguageContext'
 import glosario from "../../data/Glossarias.json"
+import { useProjects } from '../../hooks/useProjects';
 
 
 export const ProjectShower = () => {
     const { language } = useLanguage();
 
-    const [activeFile, setActiveFile] = useState(projects.def);
-    const [filesArray] = useState(language === "es" ? projects.eng : projects.esp);
+    const { projectsList, selectedProject, selectProjectById } = useProjects(language);
 
-    useEffect(() => setActiveFile(filesArray[0]))
 
     const FileExplorer = () => {
-        const [selectedId, setSelectedId] = useState<string>('1');
 
         return (
             <TerminalContainer>
@@ -34,13 +30,13 @@ export const ProjectShower = () => {
 
                     {/* Filas de Archivos */}
                     <div className="space-y-1">
-                        {filesArray.map((file) => {
-                            const isSelected = selectedId === file.id;
+                        {projectsList.map((file) => {
+                            const isSelected = selectedProject?.id === file.id;
 
                             return (
                                 <div
                                     key={file.id}
-                                    onClick={() => setSelectedId(file.id)}
+                                    onClick={() => selectProjectById(file.id)}
                                     className={`grid grid-cols-12 gap-2 items-center py-2 px-2 cursor-pointer transition-colors border-l-2 ${isSelected
                                         ? 'bg-[#3fb950]/30 border-[#3fb950] text-[#3fb950]'
                                         : 'border-transparent text-slate-400 hover:bg-slate-900/50'
@@ -100,16 +96,16 @@ export const ProjectShower = () => {
             <TerminalSimpleContainer title='project-viewer.sh'>
                 <div className='flex flex-col gap-6 max-w-[350px]'>
                     <div className='flex flex-col items-center justify-content'>
-                        <img src={getImageUrl(activeFile.img)} className='max-w-[275px] min-w-[150px] border border-[#3fb950]' />
+                        <img src={getImageUrl(selectedProject?.img)} className='max-w-[275px] min-w-[150px] border border-[#3fb950]' />
                     </div>
                     <div>
-                        <p className='text-xl text-[#3fb950]'>{activeFile.name}</p>
+                        <p className='text-xl text-[#3fb950]'>{selectedProject?.name}</p>
                     </div>
                     <div>
-                        <p className='text-sm'>{activeFile.desc}</p>
+                        <p className='text-sm'>{selectedProject?.desc}</p>
                     </div>
                     <div className='flex flex-col-3 gap-4'>
-                        {activeFile.tech.map((langs) => (
+                        {selectedProject?.tech.map((langs) => (
                             <div key={langs} className='border border-[#657fa1] px-4 py-2 bg-[#657fa1]/25'>
                                 <p>{langs}</p>
                             </div>
