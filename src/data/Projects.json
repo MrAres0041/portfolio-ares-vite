@@ -1,16 +1,56 @@
 {
-    "id": 0,
-    "name": "name",
-    "owner": "owner",
-    "links": [
-        "www.google.com"
+    "def": {
+        "name": "name",
+        "owner": "owner",
+        "links": [
+            "www.google.com"
+        ],
+        "size": 0.0,
+        "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam tempor faucibus nisl non aliquam. Curabitur interdum gravida mi, convallis eleifend lacus. Duis vitae mauris molestie.",
+        "tech": [
+            "React",
+            "Tailwind",
+            "Node.JS"
+        ],
+        "img": "notimg.png",
+        "modified": "5165"
+    },
+    "esp": [
+        {
+            "id": "0",
+            "name": "name",
+            "owner": "owner",
+            "links": [
+                "www.google.com"
+            ],
+            "size": 0.0,
+            "desc": "EspDESC",
+            "tech": [
+                "React",
+                "Tailwind"
+            ],
+            "img": "notimg.png",
+            "modified": "5165"
+        }
     ],
-    "size": 0.0,
-    "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam tempor faucibus nisl non aliquam. Curabitur interdum gravida mi, convallis eleifend lacus. Duis vitae mauris molestie.",
-    "tech": [
-        "React",
-        "Tailwind",
-        "Node.JS"
-    ],
-    "img": "notimg.png"
+    "eng": [
+        {
+            "id": "0",
+            "name": "Cuidadores Manager",
+            "owner": "Lit",
+            "links": [
+                "https://github.com/lit-ar-dev/WebCuidadoresFrontend"
+            ],
+            "size": 0.0,
+            "desc": "EngDESC",
+            "tech": [
+                "React",
+                "JavaScript",
+                "REST API",
+                "CSS"
+            ],
+            "img": "notimg.png",
+            "modified": "5165"
+        }
+    ]
 }

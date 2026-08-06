@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { LuFileText } from 'react-icons/lu';
 import TerminalContainer from '../TerminalContainer';
 import TerminalSimpleContainer from '../TerminalSimpleContainer';
@@ -8,63 +8,13 @@ import { useLanguage } from '../../contexts/LanguageContext'
 import glosario from "../../data/Glossarias.json"
 
 
-interface FileItem {
-    id: string;
-    permissions: string;
-    links: number;
-    owner: string;
-    size: string;
-    modified: string;
-    name: string;
-    type?: 'executable' | 'binary' | 'log' | 'patch';
-}
-
-const mockFiles: FileItem[] = [
-    {
-        id: '1',
-        permissions: '-rwxr-xr-x',
-        links: 1,
-        owner: 'stitch',
-        size: '4.2KB',
-        modified: 'Oct 12',
-        name: 'Neural_Core.v3*',
-        type: 'executable',
-    },
-    {
-        id: '2',
-        permissions: '-rwxr-xr-x',
-        links: 1,
-        owner: 'stitch',
-        size: '2.1KB',
-        modified: 'Sep 28',
-        name: 'BINARY Void_Te...',
-        type: 'binary',
-    },
-    {
-        id: '3',
-        permissions: '-rw-r--r--',
-        links: 1,
-        owner: 'stitch',
-        size: '856B',
-        modified: 'Aug 15',
-        name: 'Flux_Cache.log',
-        type: 'log',
-    },
-    {
-        id: '4',
-        permissions: '-rw-r--r--',
-        links: 1,
-        owner: 'stitch',
-        size: '12KB',
-        modified: 'Jul 02',
-        name: 'Kernel_Style.pat...',
-        type: 'patch',
-    },
-];
-
 export const ProjectShower = () => {
     const { language } = useLanguage();
 
+    const [activeFile, setActiveFile] = useState(projects.def);
+    const [filesArray] = useState(language === "es" ? projects.eng : projects.esp);
+
+    useEffect(() => setActiveFile(filesArray[0]))
 
     const FileExplorer = () => {
         const [selectedId, setSelectedId] = useState<string>('1');
@@ -84,7 +34,7 @@ export const ProjectShower = () => {
 
                     {/* Filas de Archivos */}
                     <div className="space-y-1">
-                        {mockFiles.map((file) => {
+                        {filesArray.map((file) => {
                             const isSelected = selectedId === file.id;
 
                             return (
@@ -111,7 +61,7 @@ export const ProjectShower = () => {
 
                                     {/* Links */}
                                     <div className="col-span-1 text-center text-slate-300">
-                                        {file.links}
+                                        {file.links.length}
                                     </div>
 
                                     {/* Owner */}
@@ -150,16 +100,16 @@ export const ProjectShower = () => {
             <TerminalSimpleContainer title='project-viewer.sh'>
                 <div className='flex flex-col gap-6 max-w-[350px]'>
                     <div className='flex flex-col items-center justify-content'>
-                        <img src={getImageUrl(projects.img)} className='max-w-[275px] min-w-[150px] border border-[#3fb950]' />
+                        <img src={getImageUrl(activeFile.img)} className='max-w-[275px] min-w-[150px] border border-[#3fb950]' />
                     </div>
                     <div>
-                        <p className='text-xl text-[#3fb950]'>{projects.name}</p>
+                        <p className='text-xl text-[#3fb950]'>{activeFile.name}</p>
                     </div>
                     <div>
-                        <p className='text-sm'>{projects.desc}</p>
+                        <p className='text-sm'>{activeFile.desc}</p>
                     </div>
                     <div className='flex flex-col-3 gap-4'>
-                        {projects.tech.map((langs) => (
+                        {activeFile.tech.map((langs) => (
                             <div key={langs} className='border border-[#657fa1] px-4 py-2 bg-[#657fa1]/25'>
                                 <p>{langs}</p>
                             </div>
