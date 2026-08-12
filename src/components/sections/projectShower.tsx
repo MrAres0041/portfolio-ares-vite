@@ -5,6 +5,7 @@ import TerminalText from '../TerminalText';
 import { useLanguage } from '../../contexts/LanguageContext'
 import glosario from "../../data/Glossarias.json"
 import { useProjects } from '../../hooks/useProjects';
+import { FaGithubSquare } from 'react-icons/fa';
 
 
 export const ProjectShower = () => {
@@ -57,7 +58,7 @@ export const ProjectShower = () => {
 
                                     {/* Links */}
                                     <div className="col-span-1 text-center text-slate-300">
-                                        {file.links.length}
+                                        {file.links?.length}
                                     </div>
 
                                     {/* Owner */}
@@ -75,7 +76,7 @@ export const ProjectShower = () => {
 
                                     {/* State */}
                                     <div className="col-span-2 text-[#657fa1] whitespace-nowrap">
-                                        <p>STATE</p>
+                                        {file.state}
                                     </div>
                                 </div>
                             );
@@ -111,6 +112,17 @@ export const ProjectShower = () => {
                             </div>
                         ))}
                     </div>
+                    {selectedProject?.links && selectedProject.links.length > 0 ? (
+                        <div className='flex justify-between'>
+                            <a href={selectedProject?.links ? selectedProject?.links[0] : ""}>
+                                <div className='flex items-center gap-2 border border-[#3fb950]/50 px-6 py-2 bg-[#3fb950]/10 hover:bg-[#3fb950]/25'>
+                                    <FaGithubSquare opacity={"50%"} size={24} />
+                                    <p>Link</p>
+                                </div>
+                            </a>
+
+                        </div>
+                    ) : null}
                 </div>
 
             </TerminalSimpleContainer>

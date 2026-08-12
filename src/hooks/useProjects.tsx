@@ -5,12 +5,13 @@ export interface ProjectItem {
   id: string;
   name: string;
   owner: string;
-  links: string[];
-  size: number;
+  links?: string[];
+  size: string;
   desc: string;
   tech: string[];
   img: string;
   modified?: string;
+  state: string;
 }
 
 

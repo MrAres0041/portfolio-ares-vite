@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import TerminalContainer from '../TerminalContainer';
 import TerminalText from '../TerminalText';
 import { useLanguage } from '../../contexts/LanguageContext'
@@ -28,7 +28,6 @@ const Form = () => {
 
     const { language } = useLanguage();
 
-
     const [formData, setFormData] = useState<FormData>({
         name: '',
         email: '',
@@ -45,10 +44,43 @@ const Form = () => {
         console.log('Enviando datos:', formData);
     };
 
+    const [result, setResult] = useState<string>("");
+    const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+
+    const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        setIsSubmitting(true);
+        setResult("EXECUTING_SCRIPT...");
+
+        const formData = new FormData(form);
+        formData.append("access_key", "e1868ba7-c689-4e2b-878f-eeb3f4c4ae91");
+
+        try {
+            const response = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                body: formData,
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                setResult("SUCCESS: Message sent successfully.");
+                form.reset();
+            } else {
+                setResult(`ERROR: ${data.message || "Failed to send message."}`);
+            }
+        } catch (error) {
+            setResult("ERROR: Network or server error.");
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
     return (
         <TerminalContainer>
             {/* Formulario / Cuerpo del JSON */}
-            <form onSubmit={handleSubmit} className="p-6 md:p-8 flex flex-col gap-6">
+            <form onSubmit={onSubmit} className="p-6 md:p-8 flex flex-col gap-6">
 
                 {/* Comentario CSS/JS */}
                 <p className="text-[#546e7a] text-sm">

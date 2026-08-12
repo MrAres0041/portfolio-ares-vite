@@ -5,7 +5,7 @@
         "links": [
             "www.google.com"
         ],
-        "size": 0.0,
+        "size": "0.0",
         "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam tempor faucibus nisl non aliquam. Curabitur interdum gravida mi, convallis eleifend lacus. Duis vitae mauris molestie.",
         "tech": [
             "React",
@@ -13,40 +13,62 @@
             "Node.JS"
         ],
         "img": "notimg.png",
-        "modified": "5165"
+        "modified": "5165",
+        "state": "Inactive"
     },
     "esp": [
         {
             "id": "0",
-            "name": "name",
-            "owner": "owner",
+            "name": "Cuidadores Manager",
+            "owner": "Lit",
             "links": [
-                "www.google.com"
+                "https://github.com/lit-ar-dev/WebCuidadoresFrontend"
             ],
-            "size": 0.0,
-            "desc": "EspDESC",
+            "size": "65.7 KB",
+            "desc": "Plataforma web de oferta y demanda de servicios de cuidado gerontológico. Permite conectar cuidadores con personas mayores, publicar y buscar oportunidades, comunicarse mediante chat integrado y gestionar contrataciones y transacciones a través de un backend propio.",
             "tech": [
                 "React",
+                "TypeScript",
                 "Tailwind"
             ],
             "img": "notimg.png",
-            "modified": "5165"
+            "modified": "08/04/2026",
+            "state": "Inactivo"
         },
         {
             "id": "1",
-            "name": "segundonombre",
-            "owner": "owner",
+            "name": "Abandonaditos",
+            "owner": "Lit",
             "links": [
-                "www.google.com"
+                "https://github.com/lit-ar-dev/WebCuidadoresFrontend"
             ],
-            "size": 0.0,
-            "desc": "segunda EspDESC",
+            "size": "64.6 KB",
+            "desc": "Plataforma open source para protectoras y organizaciones de rescate animal. Permite registrar animales y avistamientos, compartir información sobre su aspecto y comportamiento, y ubicarlos mediante un mapa colaborativo con marcadores aportados por la comunidad.",
             "tech": [
                 "React",
+                "TypeScript",
                 "Tailwind"
             ],
             "img": "notimg.png",
-            "modified": "5165"
+            "modified": "13/02/2026",
+            "state": "Inactivo"
+        },
+        {
+            "id": "2",
+            "name": "VentiUp",
+            "owner": "Lit",
+            "links": [
+                "https://github.com/lit-ar-dev/WebCuidadoresFrontend"
+            ],
+            "size": "76.3 KB",
+            "desc": "Plataforma open source para la gestión de inventario y productos en comercios. Incluye las operaciones principales de alta, baja y administración de productos, con una futura integración de lectura mediante códigos QR para agilizar la gestión.",
+            "tech": [
+                "Python",
+                "Figma"
+            ],
+            "img": "notimg.png",
+            "modified": "30/05/2025",
+            "state": "Inactivo"
         }
     ],
     "eng": [
@@ -57,16 +79,51 @@
             "links": [
                 "https://github.com/lit-ar-dev/WebCuidadoresFrontend"
             ],
-            "size": 0.0,
-            "desc": "EngDESC",
+            "size": "65.7 KB",
+            "desc": "Web platform for the demand and supply of geriatric care services. It connects caregivers with elderly individuals, allowing users to post and search for opportunities, communicate through an integrated chat, and manage bookings and transactions through a custom backend.",
             "tech": [
                 "React",
-                "JavaScript",
-                "REST API",
-                "CSS"
+                "TypeScript",
+                "Tailwind"
             ],
             "img": "notimg.png",
-            "modified": "5165"
+            "modified": "08/04/2026",
+            "state": "Inactive"
+        },
+        {
+            "id": "1",
+            "name": "Abandonaditos",
+            "owner": "Lit",
+            "links": [
+                "https://github.com/lit-ar-dev/WebCuidadoresFrontend"
+            ],
+            "size": "64.6 KB",
+            "desc": "Open-source platform for animal shelters and rescue organizations. It allows users to register animals and sightings, share information about their appearance and behavior, and locate them through a collaborative map with community-submitted markers.",
+            "tech": [
+                "React",
+                "TypeScript",
+                "Tailwind"
+            ],
+            "img": "notimg.png",
+            "modified": "13/02/2026",
+            "state": "Inactive"
+        },
+        {
+            "id": "2",
+            "name": "VentiUp",
+            "owner": "Lit",
+            "links": [
+                "https://github.com/lit-ar-dev/WebCuidadoresFrontend"
+            ],
+            "size": "76.3 KB",
+            "desc": "Open-source platform for inventory and product management in retail businesses. It includes core product management operations such as adding, removing, and updating products, with future integration of QR code scanning to streamline inventory management.",
+            "tech": [
+                "Python",
+                "Figma"
+            ],
+            "img": "notimg.png",
+            "modified": "30/05/2025",
+            "state": "Inactive"
         }
     ]
 }
